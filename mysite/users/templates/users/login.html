@@ -1,0 +1,35 @@
+{% extends 'food/base.html' %}
+    
+{% block body %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4">
+            <div class="card">
+                <div class="card-header text-white bg-info">
+                    <div class="card-title">
+                         <center>LOGIN</center>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <br>
+                        {% for field in form %}
+                            <div class="form-group">
+                                {{ field.name }}
+                        
+                                {{ field }}
+                            </div>
+                            <br>
+                        {% endfor %}
+                        <br>
+                        <button class="btn btn-info" type="Submit">LOGIN</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
